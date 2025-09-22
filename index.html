@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>قوري ملون - متجر</title>
+  <style>
+    body {
+      font-family: "Tahoma", sans-serif;
+      background: #fdfdfd;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    header {
+      background: #ff8ba7;
+      color: white;
+      padding: 20px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .product {
+      margin: 30px auto;
+      max-width: 400px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+    .product img {
+      width: 100%;
+      border-radius: 8px;
+    }
+    .product h2 {
+      margin: 15px 0 10px;
+      color: #333;
+    }
+    .product p {
+      color: #666;
+      line-height: 1.6;
+    }
+    .price {
+      font-size: 22px;
+      color: #e63946;
+      margin: 15px 0;
+    }
+    button {
+      background: #06d6a0;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #05b386;
+    }
+    .cart, .checkout {
+      margin: 30px auto;
+      max-width: 400px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: right;
+    }
+    .cart h3, .checkout h3 {
+      margin-bottom: 10px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+<header>✨ متجر القوري الملون ✨</header>
+
+<div class="product">
+  <img src="https://i.imgur.com/YZzFlBd.jpeg" alt="قوري ملون">
+  <h2>قوري شاي ملون</h2>
+  <p>قوري زجاج حراري بألوان مبهجة 🌈 <br> السعة: 1 لتر (يكفي 4–6 أكواب)</p>
+  <div class="price">89 ر.س</div>
+  <button onclick="addToCart()">أضف للسلة</button>
+</div>
+
+<div class="cart" id="cart" style="display:none;">
+  <h3>🛒 سلة المشتريات</h3>
+  <p id="cartItems"></p>
+  <button onclick="showCheckout()">إتمام الشراء</button>
+</div>
+
+<div class="checkout" id="checkout" style="display:none;">
+  <h3>📦 بيانات التوصيل</h3>
+  <form onsubmit="submitOrder(event)">
+    <input type="text" id="name" placeholder="الاسم الكامل" required>
+    <input type="text" id="address" placeholder="العنوان" required>
+    <input type="tel" id="phone" placeholder="رقم الجوال" required>
+    <button type="submit">تأكيد الطلب</button>
+  </form>
+</div>
+
+<script>
+  let cartCount = 0;
+
+  function addToCart() {
+    cartCount++;
+    document.getElementById("cart").style.display = "block";
+    document.getElementById("cartItems").innerText = 
+      `قوري شاي ملون × ${cartCount}`;
+  }
+
+  function showCheckout() {
+    document.getElementById("checkout").style.display = "block";
+  }
+
+  function submitOrder(e) {
+    e.preventDefault();
+    let name = document.getElementById("name").value;
+    let address = document.getElementById("address").value;
+    let phone = document.getElementById("phone").value;
+
+    alert(`شكراً ${name}! تم استلام طلبك وسيتم التوصيل إلى: ${address}. سنتواصل معك على ${phone}.`);
+  }
+</script>
+
+</body>
+</html>
